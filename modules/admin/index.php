@@ -64,14 +64,14 @@ require_once '../../includes/sidebar.php';
                 </div>
                 <div class="header-right">
                     <div class="admin-controls">
-                        <button class="control-btn btn-primary" onclick="runSystemDiagnostic()">
+                        <!-- <button class="control-btn btn-primary" onclick="runSystemDiagnostic()">
                             <span class="btn-icon">🔧</span>
                             System Check
-                        </button>
-                        <button class="control-btn btn-success" onclick="generateDailyReport()">
+                        </button> -->
+                        <!-- <button class="control-btn btn-success" onclick="generateDailyReport()">
                             <span class="btn-icon">📄</span>
                             Daily Report
-                        </button>
+                        </button> -->
                         <div class="system-status">
                             <span class="status-indicator status-healthy"></span>
                             <span class="status-text">All Systems Operational</span>
@@ -464,11 +464,11 @@ require_once '../../includes/sidebar.php';
 
     <style>
     .admin-header {
-        background: linear-gradient(135deg, #2c3e50, #34495e);
+        background: linear-gradient(135deg, #080435ff, #080435ff
     }
 
     .admin-sidebar {
-        background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+        background: linear-gradient(180deg, #080435ff 100%);
     }
 
     .admin-sidebar .nav-link {

@@ -78,693 +78,705 @@ require_once '../../includes/sidebar.php';
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* CSS Reset and Base Styles */
         * {
-            margin: 0 !important;
-            padding: 0 !important;
-            box-sizing: border-box !important;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f5f7fa !important;
-            color: #333 !important;
-            line-height: 1.6 !important;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
         }
 
-        /* Main Content Area */
         .main-content {
             margin-left: 120px !important;
-            padding: 20px !important;
-            min-height: 100vh !important;
-            transition: all 0.3s ease !important;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
         }
 
-        /* Content Header */
         .content-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            margin-bottom: 30px !important;
-            padding: 20px 0 !important;
-            border-bottom: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e1e5eb;
         }
 
         .content-header h2 {
-            font-size: 28px !important;
-            font-weight: 700 !important;
-            color: #1a365d !important;
-            margin-bottom: 5px !important;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 5px;
         }
 
         .breadcrumb {
-            color: #718096 !important;
-            font-size: 14px !important;
+            color: #718096;
+            font-size: 14px;
         }
 
         .breadcrumb span {
-            color: #4299e1 !important;
+            color: #4299e1;
         }
 
-        /* Stats Cards Grid */
         .stats-cards-grid {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
-            gap: 20px !important;
-            margin-bottom: 30px !important;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
         }
 
         .stat-card {
-            background: white !important;
-            border-radius: 12px !important;
-            padding: 20px !important;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
-            display: flex !important;
-            align-items: center !important;
-            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-            border-left: 4px solid !important;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid;
         }
 
         .stat-card:hover {
-            transform: translateY(-5px) !important;
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1) !important;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
         }
 
         .stat-card-primary {
-            border-left-color: #4299e1 !important;
+            border-left-color: #4299e1;
         }
 
         .stat-card-success {
-            border-left-color: #48bb78 !important;
+            border-left-color: #48bb78;
         }
 
         .stat-card-info {
-            border-left-color: #0bc5ea !important;
+            border-left-color: #0bc5ea;
         }
 
         .stat-card-warning {
-            border-left-color: #ed8936 !important;
+            border-left-color: #ed8936;
         }
 
         .stat-icon {
-            margin-right: 15px !important;
+            margin-right: 15px;
         }
 
         .icon-circle {
-            width: 50px !important;
-            height: 50px !important;
-            border-radius: 50% !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            font-size: 20px !important;
-            background: rgba(66, 153, 225, 0.1) !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: rgba(66, 153, 225, 0.1);
         }
 
         .stat-card-success .icon-circle {
-            background: rgba(72, 187, 120, 0.1) !important;
+            background: rgba(72, 187, 120, 0.1);
         }
 
         .stat-card-info .icon-circle {
-            background: rgba(11, 197, 234, 0.1) !important;
+            background: rgba(11, 197, 234, 0.1);
         }
 
         .stat-card-warning .icon-circle {
-            background: rgba(237, 137, 54, 0.1) !important;
+            background: rgba(237, 137, 54, 0.1);
         }
 
         .stat-content h3 {
-            font-size: 24px !important;
-            font-weight: 700 !important;
-            color: #2d3748 !important;
-            margin-bottom: 5px !important;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
         }
 
         .stat-content p {
-            color: #718096 !important;
-            font-size: 14px !important;
-            margin-bottom: 5px !important;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 5px;
         }
 
         .stat-trend {
-            font-size: 12px !important;
-            font-weight: 600 !important;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .trend-up {
-            color: #48bb78 !important;
+            color: #48bb78;
         }
 
         .trend-down {
-            color: #e53e3e !important;
+            color: #e53e3e;
         }
 
         .trend-neutral {
-            color: #718096 !important;
+            color: #718096;
         }
 
-        /* Content Cards */
         .content-card {
-            background: white !important;
-            border-radius: 12px !important;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
-            overflow: hidden !important;
-            margin-bottom: 20px !important;
-            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .content-card:hover {
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
         }
 
         .card-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 20px !important;
-            border-bottom: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e1e5eb;
         }
 
         .card-header h3 {
-            font-size: 20px !important;
-            font-weight: 600 !important;
-            color: #2d3748 !important;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
         }
 
         .ai-badge {
-            background: #e6fffa !important;
-            color: #234e52 !important;
-            padding: 4px 12px !important;
-            border-radius: 20px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
+            background: #e6fffa;
+            color: #234e52;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .view-all {
-            color: #4299e1 !important;
-            text-decoration: none !important;
-            font-weight: 600 !important;
-            font-size: 14px !important;
-            transition: color 0.3s ease !important;
+            color: #4299e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s ease;
         }
 
         .view-all:hover {
-            color: #3182ce !important;
-            text-decoration: underline !important;
+            color: #3182ce;
+            text-decoration: underline;
         }
 
-        /* Prescription Form */
         .prescription-form {
-            padding: 20px !important;
+            padding: 20px;
         }
 
         .form-row {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 20px !important;
-            margin-bottom: 20px !important;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
         }
 
         @media (max-width: 768px) {
             .form-row {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: 1fr;
             }
         }
 
         .form-group {
-            margin-bottom: 15px !important;
+            margin-bottom: 15px;
         }
 
         .form-label {
-            display: block !important;
-            margin-bottom: 8px !important;
-            color: #2d3748 !important;
-            font-weight: 600 !important;
-            font-size: 14px !important;
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 14px;
         }
 
         .form-control {
-            width: 100% !important;
-            padding: 12px !important;
-            border: 1px solid #e1e5eb !important;
-            border-radius: 8px !important;
-            font-size: 14px !important;
-            transition: all 0.3s ease !important;
-            background: white !important;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
         }
 
         .form-control:focus {
-            outline: none !important;
-            border-color: #4299e1 !important;
-            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1) !important;
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
         }
 
         select.form-control {
-            cursor: pointer !important;
+            cursor: pointer;
         }
 
         textarea.form-control {
-            resize: vertical !important;
-            min-height: 120px !important;
-            font-family: 'Courier New', monospace !important;
-            line-height: 1.5 !important;
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
         }
 
-        /* Alerts */
         .alert {
-            padding: 15px !important;
-            border-radius: 8px !important;
-            margin-bottom: 20px !important;
-            border: 1px solid transparent !important;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
         }
 
         .alert-success {
-            background: #f0fff4 !important;
-            color: #22543d !important;
-            border-color: #9ae6b4 !important;
+            background: #f0fff4;
+            color: #22543d;
+            border-color: #9ae6b4;
         }
 
         .alert-error {
-            background: #fed7d7 !important;
-            color: #742a2a !important;
-            border-color: #feb2b2 !important;
+            background: #fed7d7;
+            color: #742a2a;
+            border-color: #feb2b2;
         }
 
-        /* AI Check Section */
         .ai-check-section {
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 20px !important;
-            margin: 20px 0 !important;
-            border: 1px solid #e1e5eb !important;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e1e5eb;
         }
 
         .ai-check-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            margin-bottom: 15px !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
         }
 
         .ai-check-header h4 {
-            color: #2d3748 !important;
-            font-size: 16px !important;
-            font-weight: 600 !important;
+            color: #2d3748;
+            font-size: 16px;
+            font-weight: 600;
         }
 
-        /* Buttons */
         .btn-secondary, .btn-outline, .submit-btn {
-            padding: 12px 20px !important;
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: all 0.3s ease !important;
-            border: none !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 8px !important;
-            font-size: 14px !important;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
         }
 
         .submit-btn {
-            background: #4299e1 !important;
-            color: white !important;
+            background: #4299e1;
+            color: white;
         }
 
         .submit-btn:hover {
-            background: #3182ce !important;
-            transform: translateY(-2px) !important;
+            background: #3182ce;
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
-            background: #718096 !important;
-            color: white !important;
+            background: #718096;
+            color: white;
         }
 
         .btn-secondary:hover {
-            background: #4a5568 !important;
-            transform: translateY(-2px) !important;
+            background: #4a5568;
+            transform: translateY(-2px);
         }
 
         .btn-outline {
-            background: transparent !important;
-            color: #718096 !important;
-            border: 1px solid #e1e5eb !important;
+            background: transparent;
+            color: #718096;
+            border: 1px solid #e1e5eb;
         }
 
         .btn-outline:hover {
-            background: #f7fafc !important;
-            color: #4299e1 !important;
-            border-color: #4299e1 !important;
-            transform: translateY(-2px) !important;
+            background: #f7fafc;
+            color: #4299e1;
+            border-color: #4299e1;
+            transform: translateY(-2px);
         }
 
         .form-actions {
-            display: flex !important;
-            gap: 10px !important;
-            margin-top: 20px !important;
-            flex-wrap: wrap !important;
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
-        /* Interaction Results */
         .interaction-results {
-            margin-top: 15px !important;
+            margin-top: 15px;
         }
 
         .interaction-alert {
-            display: flex !important;
-            align-items: flex-start !important;
-            padding: 15px !important;
-            border-radius: 8px !important;
-            border: 1px solid !important;
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid;
         }
 
         .interaction-alert.safe {
-            background: #f0fff4 !important;
-            border-color: #9ae6b4 !important;
+            background: #f0fff4;
+            border-color: #9ae6b4;
         }
 
         .interaction-alert.warning {
-            background: #fffaf0 !important;
-            border-color: #faf089 !important;
+            background: #fffaf0;
+            border-color: #faf089;
         }
 
         .interaction-alert.loading {
-            background: #ebf8ff !important;
-            border-color: #90cdf4 !important;
+            background: #ebf8ff;
+            border-color: #90cdf4;
         }
 
         .alert-icon {
-            font-size: 20px !important;
-            margin-right: 12px !important;
-            margin-top: 2px !important;
+            font-size: 20px;
+            margin-right: 12px;
+            margin-top: 2px;
         }
 
         .alert-content h5 {
-            color: #2d3748 !important;
-            margin-bottom: 5px !important;
-            font-size: 14px !important;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 14px;
         }
 
         .alert-content p {
-            color: #4a5568 !important;
-            font-size: 13px !important;
-            margin-bottom: 5px !important;
+            color: #4a5568;
+            font-size: 13px;
+            margin-bottom: 5px;
         }
 
         .interaction-details {
-            margin-top: 8px !important;
-            padding-top: 8px !important;
-            border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
         }
 
         .interaction-details p {
-            font-size: 12px !important;
-            margin-bottom: 3px !important;
+            font-size: 12px;
+            margin-bottom: 3px;
         }
 
-        /* Prescriptions List */
         .prescriptions-list {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 15px !important;
-            padding: 20px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
         }
 
         .prescription-item {
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 20px !important;
-            border-left: 4px solid #4299e1 !important;
-            transition: all 0.3s ease !important;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #4299e1;
+            transition: all 0.3s ease;
         }
 
         .prescription-item:hover {
-            background: #edf2f7 !important;
-            transform: translateX(5px) !important;
+            background: #edf2f7;
+            transform: translateX(5px);
         }
 
         .prescription-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: flex-start !important;
-            margin-bottom: 15px !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
         }
 
         .patient-info h4 {
-            color: #2d3748 !important;
-            margin-bottom: 5px !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 16px;
         }
 
         .patient-id, .prescription-date {
-            color: #718096 !important;
-            font-size: 13px !important;
-            margin-bottom: 3px !important;
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 3px;
         }
 
-        /* Status Badges */
         .status-badge {
-            padding: 4px 12px !important;
-            border-radius: 20px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            text-transform: capitalize !important;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
         }
 
         .status-active {
-            background: #e6fffa !important;
-            color: #234e52 !important;
-            border: 1px solid #81e6d9 !important;
+            background: #e6fffa;
+            color: #234e52;
+            border: 1px solid #81e6d9;
         }
 
         .prescription-content {
-            margin-bottom: 15px !important;
+            margin-bottom: 15px;
         }
 
         .prescription-text {
-            background: white !important;
-            padding: 15px !important;
-            border-radius: 6px !important;
-            border: 1px solid #e1e5eb !important;
-            font-family: 'Courier New', monospace !important;
-            font-size: 13px !important;
-            line-height: 1.5 !important;
-            white-space: pre-wrap !important;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e1e5eb;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
         }
 
         .prescription-actions {
-            display: flex !important;
-            gap: 8px !important;
-            flex-wrap: wrap !important;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .btn-action {
-            padding: 6px 12px !important;
-            border-radius: 6px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: all 0.3s ease !important;
-            border: none !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
         }
 
         .btn-danger {
-            background: #e53e3e !important;
-            color: white !important;
+            background: #e53e3e;
+            color: white;
         }
 
         .btn-danger:hover {
-            background: #c53030 !important;
+            background: #c53030;
         }
 
-        /* No Data States */
         .no-prescriptions {
-            text-align: center !important;
-            padding: 40px 20px !important;
-            color: #718096 !important;
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
         }
 
         .no-prescriptions-icon {
-            font-size: 48px !important;
-            margin-bottom: 15px !important;
-            opacity: 0.5 !important;
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
         }
 
         .no-prescriptions h4 {
-            color: #4a5568 !important;
-            margin-bottom: 10px !important;
+            color: #4a5568;
+            margin-bottom: 10px;
         }
 
-        /* Templates Grid */
         .templates-grid {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
-            gap: 20px !important;
-            padding: 20px !important;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
         }
 
         .template-card {
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 20px !important;
-            text-align: center !important;
-            transition: all 0.3s ease !important;
-            border: 1px solid transparent !important;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
         }
 
         .template-card:hover {
-            background: #edf2f7 !important;
-            border-color: #4299e1 !important;
-            transform: translateY(-3px) !important;
+            background: #edf2f7;
+            border-color: #4299e1;
+            transform: translateY(-3px);
         }
 
         .template-card h4 {
-            color: #2d3748 !important;
-            margin-bottom: 10px !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 16px;
         }
 
         .template-card p {
-            color: #718096 !important;
-            margin-bottom: 15px !important;
-            font-size: 13px !important;
+            color: #718096;
+            margin-bottom: 15px;
+            font-size: 13px;
         }
 
         .template-medications {
-            background: white !important;
-            padding: 12px !important;
-            border-radius: 6px !important;
-            margin-bottom: 15px !important;
-            border: 1px solid #e1e5eb !important;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #e1e5eb;
         }
 
         .template-medications strong {
-            color: #2d3748 !important;
-            font-size: 14px !important;
+            color: #2d3748;
+            font-size: 14px;
         }
 
         .template-medications p {
-            color: #718096 !important;
-            font-size: 12px !important;
-            margin-bottom: 0 !important;
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 0;
         }
 
         .btn-template {
-            background: #4299e1 !important;
-            color: white !important;
-            border: none !important;
-            padding: 8px 16px !important;
-            border-radius: 6px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: background 0.3s ease !important;
-            width: 100% !important;
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
         }
 
         .btn-template:hover {
-            background: #3182ce !important;
+            background: #3182ce;
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
             .main-content {
-                margin-left: 0 !important;
+                margin-left: 0;
             }
             
             .content-header {
-                flex-direction: column !important;
-                align-items: flex-start !important;
-                gap: 10px !important;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
             }
             
             .stats-cards-grid {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: 1fr;
             }
             
             .form-actions {
-                flex-direction: column !important;
+                flex-direction: column;
             }
             
             .prescription-header {
-                flex-direction: column !important;
-                gap: 10px !important;
+                flex-direction: column;
+                gap: 10px;
             }
             
             .ai-check-header {
-                flex-direction: column !important;
-                gap: 10px !important;
-                align-items: flex-start !important;
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
             }
             
             .templates-grid {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: 1fr;
             }
         }
 
-        /* Popup Overlay */
         .popup-overlay {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: rgba(0, 0, 0, 0.7) !important;
-            display: none !important;
-            justify-content: center !important;
-            align-items: center !important;
-            z-index: 1000 !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
         }
 
         .popup-content {
-            background: white !important;
-            border-radius: 12px !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-            max-width: 90% !important;
-            max-height: 90% !important;
-            overflow-y: auto !important;
-            position: relative !important;
-            animation: popupFadeIn 0.3s ease !important;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            animation: popupFadeIn 0.3s ease;
         }
 
         @keyframes popupFadeIn {
-            from { opacity: 0 !important; transform: scale(0.9) !important; }
-            to { opacity: 1 !important; transform: scale(1) !important; }
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .popup-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 20px !important;
-            border-bottom: 1px solid #e1e5eb !important;
-            background: #f8fafc !important;
-            border-radius: 12px 12px 0 0 !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e1e5eb;
+            background: #f8fafc;
+            border-radius: 12px 12px 0 0;
         }
 
         .popup-header h3 {
-            color: #1a365d !important;
-            font-size: 20px !important;
-            font-weight: 600 !important;
+            color: #1a365d;
+            font-size: 20px;
+            font-weight: 600;
         }
 
         .popup-close {
-            background: none !important;
-            border: none !important;
-            font-size: 24px !important;
-            color: #718096 !important;
-            cursor: pointer !important;
-            padding: 5px !important;
-            transition: color 0.3s ease !important;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #718096;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
         }
 
         .popup-close:hover {
-            color: #e53e3e !important;
+            color: #e53e3e;
         }
 
         .popup-body {
-            padding: 20px !important;
+            padding: 20px;
+        }
+
+        .btn-cancel {
+            background: #718096;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #4a5568;
+        }
+
+        .btn-submit {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #3182ce;
         }
     </style>
 </head>
@@ -848,7 +860,7 @@ require_once '../../includes/sidebar.php';
                 <div class="alert alert-error"><?php echo $error; ?></div>
             <?php endif; ?>
             
-            <form method="POST" class="prescription-form">
+            <form method="POST" class="prescription-form" id="prescriptionForm">
                 <input type="hidden" name="action" value="create_prescription">
                 
                 <div class="form-row">
@@ -916,13 +928,7 @@ Example:
                         </button>
                     </div>
                     <div id="interactionResults" class="interaction-results" style="display: none;">
-                        <div class="interaction-alert safe">
-                            <div class="alert-icon">✅</div>
-                            <div class="alert-content">
-                                <h5>No Significant Interactions Found</h5>
-                                <p>All medications appear safe to prescribe together.</p>
-                            </div>
-                        </div>
+                        <!-- Results will be populated by JavaScript -->
                     </div>
                 </div>
 
@@ -1076,6 +1082,10 @@ Duration: 7 days
 Refills: 0
                     </div>
                 </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('prescriptionDetailsPopup')">Close</button>
+                    <button class="btn-submit" onclick="printPrescription()">Print Prescription</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1093,7 +1103,7 @@ Refills: 0
                 </div>
                 <div class="form-group">
                     <label class="form-label">New Duration</label>
-                    <select class="form-control">
+                    <select class="form-control" id="renewDuration">
                         <option value="7 days">7 days</option>
                         <option value="14 days">14 days</option>
                         <option value="30 days" selected>30 days</option>
@@ -1102,7 +1112,7 @@ Refills: 0
                 </div>
                 <div class="form-group">
                     <label class="form-label">Additional Refills</label>
-                    <select class="form-control">
+                    <select class="form-control" id="renewRefills">
                         <option value="0">No additional refills</option>
                         <option value="1">1 refill</option>
                         <option value="2">2 refills</option>
@@ -1117,10 +1127,43 @@ Refills: 0
         </div>
     </div>
 
+    <div id="cancelPrescriptionPopup" class="popup-overlay">
+        <div class="popup-content" style="width: 450px;">
+            <div class="popup-header">
+                <h3>Cancel Prescription</h3>
+                <button class="popup-close" onclick="closePopup('cancelPrescriptionPopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p style="margin-bottom: 15px; color: #4a5568;">Are you sure you want to cancel this prescription?</p>
+                <div class="form-group">
+                    <label class="form-label">Reason for Cancellation</label>
+                    <select class="form-control" id="cancelReason">
+                        <option value="patient_request">Patient Request</option>
+                        <option value="side_effects">Side Effects</option>
+                        <option value="ineffective">Ineffective Treatment</option>
+                        <option value="interaction">Drug Interaction</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Additional Notes</label>
+                    <textarea class="form-control" id="cancelNotes" rows="3" placeholder="Optional notes..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('cancelPrescriptionPopup')">Keep Active</button>
+                    <button class="btn-submit" style="background: #e53e3e;" onclick="confirmCancelPrescription()">Cancel Prescription</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+    // Global variables
+    let currentPrescriptionId = null;
+
     // Popup Management Functions
     function openPopup(popupId) {
         document.getElementById(popupId).style.display = 'flex';
@@ -1139,30 +1182,29 @@ Refills: 0
 
     // Popup Opening Functions
     function openPrescriptionDetailsPopup(prescriptionId) {
-        if (prescriptionId) {
-            console.log('Loading prescription details:', prescriptionId);
-        }
+        currentPrescriptionId = prescriptionId;
+        console.log('Loading prescription details:', prescriptionId);
         openPopup('prescriptionDetailsPopup');
     }
 
     function openRenewPrescriptionPopup(prescriptionId) {
-        if (prescriptionId) {
-            console.log('Renewing prescription:', prescriptionId);
-        }
+        currentPrescriptionId = prescriptionId;
+        console.log('Renewing prescription:', prescriptionId);
         openPopup('renewPrescriptionPopup');
     }
 
     function openCancelPrescriptionPopup(prescriptionId) {
-        if (confirm('Cancel this prescription? This action cannot be undone.')) {
-            alert('Prescription cancelled for ID: ' + prescriptionId);
-        }
+        currentPrescriptionId = prescriptionId;
+        console.log('Cancelling prescription:', prescriptionId);
+        openPopup('cancelPrescriptionPopup');
     }
 
-    // Existing functions
+    // Form Functions
     function loadPatientHistory() {
         const patientId = document.getElementById('patient_id').value;
         if (patientId) {
             console.log('Loading history for patient:', patientId);
+            // In a real application, this would fetch patient data
         }
     }
 
@@ -1185,6 +1227,7 @@ Refills: 0
         `;
         resultsDiv.style.display = 'block';
 
+        // Simulate API call
         setTimeout(() => {
             const isSafe = Math.random() > 0.3;
             
@@ -1220,40 +1263,67 @@ Refills: 0
     }
 
     function saveDraft() {
+        const formData = new FormData(document.getElementById('prescriptionForm'));
+        console.log('Saving draft:', Object.fromEntries(formData));
         alert('Prescription draft saved successfully!');
     }
 
     function clearForm() {
         if (confirm('Clear all form fields?')) {
-            document.querySelector('.prescription-form').reset();
+            document.getElementById('prescriptionForm').reset();
             document.getElementById('interactionResults').style.display = 'none';
+            alert('Form cleared!');
         }
     }
 
     function renewPrescription() {
-        alert('Prescription renewed successfully!');
+        const duration = document.getElementById('renewDuration').value;
+        const refills = document.getElementById('renewRefills').value;
+        
+        console.log('Renewing prescription:', currentPrescriptionId, duration, refills);
+        alert(`Prescription ${currentPrescriptionId} renewed successfully!\nDuration: ${duration}\nRefills: ${refills}`);
         closePopup('renewPrescriptionPopup');
+    }
+
+    function confirmCancelPrescription() {
+        const reason = document.getElementById('cancelReason').value;
+        const notes = document.getElementById('cancelNotes').value;
+        
+        console.log('Cancelling prescription:', currentPrescriptionId, reason, notes);
+        alert(`Prescription ${currentPrescriptionId} cancelled successfully!`);
+        closePopup('cancelPrescriptionPopup');
+    }
+
+    function printPrescription() {
+        alert('Opening print dialog for prescription...');
+        // In a real application, this would open a print dialog
     }
 
     function useTemplate(templateType) {
         let medications = '';
+        let instructions = '';
         
         switch(templateType) {
             case 'antibiotic':
                 medications = "Amoxicillin 500mg: 1 tablet every 8 hours for 7 days\nTake with food to avoid stomach upset";
+                instructions = "Complete the full course even if symptoms improve";
                 break;
             case 'pain':
                 medications = "Paracetamol 500mg: 1-2 tablets every 6 hours as needed for pain\nDo not exceed 8 tablets in 24 hours";
+                instructions = "Take with food if stomach upset occurs";
                 break;
             case 'hypertension':
                 medications = "Lisinopril 10mg: 1 tablet daily in the morning\nMonitor blood pressure regularly";
+                instructions = "Take at the same time each day";
                 break;
             case 'diabetes':
                 medications = "Metformin 500mg: 1 tablet twice daily with meals\nMonitor blood sugar levels";
+                instructions = "Take with meals to reduce gastrointestinal side effects";
                 break;
         }
         
         document.getElementById('medications').value = medications;
+        document.getElementById('instructions').value = instructions;
         document.getElementById('duration').value = '30 days';
         document.getElementById('refills').value = '2';
         
@@ -1262,6 +1332,11 @@ Refills: 0
 
     // Auto-save draft every 2 minutes
     setInterval(saveDraft, 120000);
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Prescription Management page loaded successfully');
+    });
     </script>
 </body>
 </html>

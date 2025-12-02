@@ -27,11 +27,6 @@ $patients = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 require_once '../../includes/header.php';
 require_once '../../includes/sidebar.php';
-
-$db->table('users')->where('id', 1)->update([
-    ''
-])
-
 ?>
 
 <!DOCTYPE html>
@@ -45,503 +40,490 @@ $db->table('users')->where('id', 1)->update([
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* CSS Reset and Base Styles */
         * {
-            margin: 0 !important;
-            padding: 0 !important;
-            box-sizing: border-box !important;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f5f7fa !important;
-            color: #333 !important;
-            line-height: 1.6 !important;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
         }
 
-        /* Main Content Area */
         .main-content {
             margin-left: 120px !important;
-            padding: 20px !important;
-            min-height: 100vh !important;
-            transition: all 0.3s ease !important;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
         }
 
-        /* Content Header */
         .content-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            margin-bottom: 30px !important;
-            padding: 20px 0 !important;
-            border-bottom: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e1e5eb;
         }
 
         .content-header h2 {
-            font-size: 28px !important;
-            font-weight: 700 !important;
-            color: #1a365d !important;
-            margin-bottom: 5px !important;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 5px;
         }
 
         .breadcrumb {
-            color: #718096 !important;
-            font-size: 14px !important;
+            color: #718096;
+            font-size: 14px;
         }
 
         .breadcrumb span {
-            color: #4299e1 !important;
+            color: #4299e1;
         }
 
-        /* Dashboard Sections */
         .dashboard-section {
-            background: white !important;
-            border-radius: 12px !important;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
-            padding: 25px !important;
-            margin-bottom: 25px !important;
-            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .dashboard-section:hover {
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
         }
 
         .dashboard-section h3 {
-            color: #2d3748 !important;
-            font-size: 22px !important;
-            font-weight: 600 !important;
-            margin-bottom: 20px !important;
-            border-bottom: 2px solid #e1e5eb !important;
-            padding-bottom: 10px !important;
+            color: #2d3748;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e1e5eb;
+            padding-bottom: 10px;
         }
 
-        /* Appointments List */
         .appointments-list {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 15px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
         .appointment-card {
-            display: flex !important;
-            align-items: center !important;
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 15px !important;
-            border-left: 4px solid #4299e1 !important;
-            transition: all 0.3s ease !important;
+            display: flex;
+            align-items: center;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #4299e1;
+            transition: all 0.3s ease;
         }
 
         .appointment-card:hover {
-            background: #edf2f7 !important;
-            transform: translateX(5px) !important;
+            background: #edf2f7;
+            transform: translateX(5px);
         }
 
         .appointment-time {
-            min-width: 100px !important;
-            text-align: center !important;
-            padding-right: 15px !important;
-            border-right: 1px solid #e1e5eb !important;
+            min-width: 100px;
+            text-align: center;
+            padding-right: 15px;
+            border-right: 1px solid #e1e5eb;
         }
 
         .appointment-time strong {
-            color: #2d3748 !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            font-size: 16px;
         }
 
         .appointment-info {
-            flex: 1 !important;
-            padding: 0 15px !important;
+            flex: 1;
+            padding: 0 15px;
         }
 
         .appointment-info h4 {
-            color: #2d3748 !important;
-            margin-bottom: 5px !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 16px;
         }
 
         .appointment-info p {
-            color: #718096 !important;
-            font-size: 14px !important;
-            margin-bottom: 3px !important;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 3px;
         }
 
         .appointment-actions {
-            display: flex !important;
-            align-items: center !important;
-            gap: 10px !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        /* Status Badges */
         .status-badge {
-            padding: 4px 12px !important;
-            border-radius: 20px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            text-transform: capitalize !important;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
         }
 
         .status-scheduled {
-            background: #e6fffa !important;
-            color: #234e52 !important;
-            border: 1px solid #81e6d9 !important;
+            background: #e6fffa;
+            color: #234e52;
+            border: 1px solid #81e6d9;
         }
 
         .status-completed {
-            background: #f0fff4 !important;
-            color: #22543d !important;
-            border: 1px solid #9ae6b4 !important;
+            background: #f0fff4;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
         }
 
         .status-cancelled {
-            background: #fed7d7 !important;
-            color: #742a2a !important;
-            border: 1px solid #feb2b2 !important;
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
         }
 
         .status-new {
-            background: #ebf8ff !important;
-            color: #1a365d !important;
-            border: 1px solid #90cdf4 !important;
+            background: #ebf8ff;
+            color: #1a365d;
+            border: 1px solid #90cdf4;
         }
 
-        /* Buttons */
         .btn-sm {
-            padding: 6px 12px !important;
-            border-radius: 6px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: all 0.3s ease !important;
-            border: none !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
         }
 
         .btn-primary {
-            background: #4299e1 !important;
-            color: white !important;
+            background: #4299e1;
+            color: white;
         }
 
         .btn-primary:hover {
-            background: #3182ce !important;
-            transform: translateY(-2px) !important;
+            background: #3182ce;
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
-            background: #718096 !important;
-            color: white !important;
+            background: #718096;
+            color: white;
         }
 
         .btn-secondary:hover {
-            background: #4a5568 !important;
-            transform: translateY(-2px) !important;
+            background: #4a5568;
+            transform: translateY(-2px);
         }
 
         .btn-info {
-            background: #0bc5ea !important;
-            color: white !important;
+            background: #0bc5ea;
+            color: white;
         }
 
         .btn-info:hover {
-            background: #00b5d8 !important;
-            transform: translateY(-2px) !important;
+            background: #00b5d8;
+            transform: translateY(-2px);
         }
 
         .btn-outline {
-            background: transparent !important;
-            color: #718096 !important;
-            border: 1px solid #e1e5eb !important;
+            background: transparent;
+            color: #718096;
+            border: 1px solid #e1e5eb;
         }
 
         .btn-outline:hover {
-            background: #f7fafc !important;
-            color: #4299e1 !important;
-            border-color: #4299e1 !important;
-            transform: translateY(-2px) !important;
+            background: #f7fafc;
+            color: #4299e1;
+            border-color: #4299e1;
+            transform: translateY(-2px);
         }
 
-        /* Table Styles */
         .table-container {
-            overflow-x: auto !important;
-            border-radius: 8px !important;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .data-table {
-            width: 100% !important;
-            border-collapse: collapse !important;
-            background: white !important;
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
         }
 
         .data-table thead {
-            background: #f7fafc !important;
-            border-bottom: 2px solid #e1e5eb !important;
+            background: #f7fafc;
+            border-bottom: 2px solid #e1e5eb;
         }
 
         .data-table th {
-            padding: 12px 15px !important;
-            text-align: left !important;
-            color: #2d3748 !important;
-            font-weight: 600 !important;
-            font-size: 14px !important;
+            padding: 12px 15px;
+            text-align: left;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 14px;
         }
 
         .data-table td {
-            padding: 12px 15px !important;
-            border-bottom: 1px solid #e1e5eb !important;
-            color: #4a5568 !important;
-            font-size: 14px !important;
+            padding: 12px 15px;
+            border-bottom: 1px solid #e1e5eb;
+            color: #4a5568;
+            font-size: 14px;
         }
 
         .data-table tbody tr {
-            transition: background 0.3s ease !important;
+            transition: background 0.3s ease;
         }
 
         .data-table tbody tr:hover {
-            background: #f7fafc !important;
+            background: #f7fafc;
         }
 
         .data-table tbody tr:last-child td {
-            border-bottom: none !important;
+            border-bottom: none;
         }
 
         .upcoming-appointment {
-            color: #38a169 !important;
-            font-weight: 600 !important;
-            font-size: 13px !important;
+            color: #38a169;
+            font-weight: 600;
+            font-size: 13px;
         }
 
-        /* AI Clinical Support */
         .ai-clinical-support {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
-            gap: 20px !important;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
 
         .support-card {
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 20px !important;
-            text-align: center !important;
-            transition: all 0.3s ease !important;
-            border: 1px solid transparent !important;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
         }
 
         .support-card:hover {
-            background: #edf2f7 !important;
-            border-color: #4299e1 !important;
-            transform: translateY(-5px) !important;
+            background: #edf2f7;
+            border-color: #4299e1;
+            transform: translateY(-5px);
         }
 
         .support-card h4 {
-            color: #2d3748 !important;
-            margin-bottom: 10px !important;
-            font-size: 18px !important;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 18px;
         }
 
         .support-card p {
-            color: #718096 !important;
-            margin-bottom: 15px !important;
-            font-size: 14px !important;
-            line-height: 1.5 !important;
+            color: #718096;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* Popup Overlay */
         .popup-overlay {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: rgba(0, 0, 0, 0.7) !important;
-            display: none !important;
-            justify-content: center !important;
-            align-items: center !important;
-            z-index: 1000 !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
         }
 
         .popup-content {
-            background: white !important;
-            border-radius: 12px !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-            max-width: 90% !important;
-            max-height: 90% !important;
-            overflow-y: auto !important;
-            position: relative !important;
-            animation: popupFadeIn 0.3s ease !important;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            animation: popupFadeIn 0.3s ease;
         }
 
         @keyframes popupFadeIn {
-            from { opacity: 0 !important; transform: scale(0.9) !important; }
-            to { opacity: 1 !important; transform: scale(1) !important; }
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .popup-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 20px !important;
-            border-bottom: 1px solid #e1e5eb !important;
-            background: #f8fafc !important;
-            border-radius: 12px 12px 0 0 !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e1e5eb;
+            background: #f8fafc;
+            border-radius: 12px 12px 0 0;
         }
 
         .popup-header h3 {
-            color: #1a365d !important;
-            font-size: 20px !important;
-            font-weight: 600 !important;
+            color: #1a365d;
+            font-size: 20px;
+            font-weight: 600;
         }
 
         .popup-close {
-            background: none !important;
-            border: none !important;
-            font-size: 24px !important;
-            color: #718096 !important;
-            cursor: pointer !important;
-            padding: 5px !important;
-            transition: color 0.3s ease !important;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #718096;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
         }
 
         .popup-close:hover {
-            color: #e53e3e !important;
+            color: #e53e3e;
         }
 
         .popup-body {
-            padding: 20px !important;
+            padding: 20px;
         }
 
-        /* Form Styles */
         .form-group {
-            margin-bottom: 15px !important;
+            margin-bottom: 15px;
         }
 
         .form-label {
-            display: block !important;
-            margin-bottom: 5px !important;
-            color: #4a5568 !important;
-            font-weight: 600 !important;
+            display: block;
+            margin-bottom: 5px;
+            color: #4a5568;
+            font-weight: 600;
         }
 
         .form-control {
-            width: 100% !important;
-            padding: 10px !important;
-            border: 1px solid #e1e5eb !important;
-            border-radius: 6px !important;
-            font-size: 14px !important;
-            transition: border-color 0.3s ease !important;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e1e5eb;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
         }
 
         .form-control:focus {
-            outline: none !important;
-            border-color: #4299e1 !important;
-            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1) !important;
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
         }
 
         .form-textarea {
-            min-height: 100px !important;
-            resize: vertical !important;
+            min-height: 100px;
+            resize: vertical;
         }
 
         .form-actions {
-            display: flex !important;
-            justify-content: flex-end !important;
-            gap: 10px !important;
-            margin-top: 20px !important;
-            padding-top: 15px !important;
-            border-top: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e1e5eb;
         }
 
         .btn-cancel {
-            background: #718096 !important;
-            color: white !important;
-            border: none !important;
-            padding: 10px 20px !important;
-            border-radius: 6px !important;
-            cursor: pointer !important;
-            transition: background 0.3s ease !important;
+            background: #718096;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
         }
 
         .btn-cancel:hover {
-            background: #4a5568 !important;
+            background: #4a5568;
         }
 
         .btn-submit {
-            background: #4299e1 !important;
-            color: white !important;
-            border: none !important;
-            padding: 10px 20px !important;
-            border-radius: 6px !important;
-            cursor: pointer !important;
-            transition: background 0.3s ease !important;
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
         }
 
         .btn-submit:hover {
-            background: #3182ce !important;
+            background: #3182ce;
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
             .main-content {
-                margin-left: 0 !important;
+                margin-left: 0;
             }
             
             .content-header {
-                flex-direction: column !important;
-                align-items: flex-start !important;
-                gap: 10px !important;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
             }
             
             .appointment-card {
-                flex-direction: column !important;
-                align-items: flex-start !important;
+                flex-direction: column;
+                align-items: flex-start;
             }
             
             .appointment-time {
-                border-right: none !important;
-                border-bottom: 1px solid #e1e5eb !important;
-                padding-right: 0 !important;
-                padding-bottom: 10px !important;
-                margin-bottom: 10px !important;
-                width: 100% !important;
-                text-align: left !important;
+                border-right: none;
+                border-bottom: 1px solid #e1e5eb;
+                padding-right: 0;
+                padding-bottom: 10px;
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: left;
             }
             
             .appointment-actions {
-                width: 100% !important;
-                justify-content: flex-end !important;
-                margin-top: 10px !important;
+                width: 100%;
+                justify-content: flex-end;
+                margin-top: 10px;
             }
             
             .ai-clinical-support {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: 1fr;
             }
             
             .data-table {
-                font-size: 12px !important;
+                font-size: 12px;
             }
             
             .data-table th,
             .data-table td {
-                padding: 8px 10px !important;
+                padding: 8px 10px;
             }
         }
 
-        /* No Data States */
         .no-data {
-            text-align: center !important;
-            padding: 40px 20px !important;
-            color: #718096 !important;
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
         }
 
         .no-data-icon {
-            font-size: 48px !important;
-            margin-bottom: 15px !important;
-            opacity: 0.5 !important;
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
         }
 
         .no-data h4 {
-            color: #4a5568 !important;
-            margin-bottom: 10px !important;
+            color: #4a5568;
+            margin-bottom: 10px;
         }
     </style>
 </head>
@@ -783,7 +765,7 @@ $db->table('users')->where('id', 1)->update([
                 </div>
                 <div class="form-actions">
                     <button class="btn-cancel" onclick="closePopup('clinicalNotePopup')">Cancel</button>
-                    <button class="btn-submit">Save Note</button>
+                    <button class="btn-submit" onclick="saveClinicalNote()">Save Note</button>
                 </div>
             </div>
         </div>
@@ -802,7 +784,7 @@ $db->table('users')->where('id', 1)->update([
                 </div>
                 <div class="form-group">
                     <label class="form-label">Test Type</label>
-                    <select class="form-control">
+                    <select class="form-control" id="testType">
                         <option value="">Select Test</option>
                         <option value="cbc">Complete Blood Count</option>
                         <option value="lipid">Lipid Panel</option>
@@ -812,14 +794,14 @@ $db->table('users')->where('id', 1)->update([
                 </div>
                 <div class="form-group">
                     <label class="form-label">Priority</label>
-                    <select class="form-control">
+                    <select class="form-control" id="testPriority">
                         <option value="routine">Routine</option>
                         <option value="urgent">Urgent</option>
                     </select>
                 </div>
                 <div class="form-actions">
                     <button class="btn-cancel" onclick="closePopup('labTestPopup')">Cancel</button>
-                    <button class="btn-submit">Order Test</button>
+                    <button class="btn-submit" onclick="orderLabTest()">Order Test</button>
                 </div>
             </div>
         </div>
@@ -838,19 +820,19 @@ $db->table('users')->where('id', 1)->update([
                 </div>
                 <div class="form-group">
                     <label class="form-label">Date</label>
-                    <input type="date" class="form-control">
+                    <input type="date" class="form-control" id="appointmentDate">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Time</label>
-                    <input type="time" class="form-control">
+                    <input type="time" class="form-control" id="appointmentTime">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Reason</label>
-                    <textarea class="form-control form-textarea" placeholder="Reason for appointment..."></textarea>
+                    <textarea class="form-control form-textarea" id="appointmentReason" placeholder="Reason for appointment..."></textarea>
                 </div>
                 <div class="form-actions">
                     <button class="btn-cancel" onclick="closePopup('scheduleAppointmentPopup')">Cancel</button>
-                    <button class="btn-submit">Schedule</button>
+                    <button class="btn-submit" onclick="scheduleAppointment()">Schedule</button>
                 </div>
             </div>
         </div>
@@ -865,11 +847,11 @@ $db->table('users')->where('id', 1)->update([
             <div class="popup-body">
                 <div class="form-group">
                     <label class="form-label">Patient Symptoms</label>
-                    <textarea class="form-control form-textarea" placeholder="Describe the patient's symptoms in detail..."></textarea>
+                    <textarea class="form-control form-textarea" id="patientSymptoms" placeholder="Describe the patient's symptoms in detail..."></textarea>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Duration</label>
-                    <input type="text" class="form-control" placeholder="How long have symptoms been present?">
+                    <input type="text" class="form-control" id="symptomDuration" placeholder="How long have symptoms been present?">
                 </div>
                 <div class="form-actions">
                     <button class="btn-cancel" onclick="closePopup('symptomCheckerPopup')">Cancel</button>
@@ -883,10 +865,72 @@ $db->table('users')->where('id', 1)->update([
         </div>
     </div>
 
+    <div id="drugInteractionsPopup" class="popup-overlay">
+        <div class="popup-content" style="width: 600px;">
+            <div class="popup-header">
+                <h3>Drug Interaction Checker</h3>
+                <button class="popup-close" onclick="closePopup('drugInteractionsPopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <div class="form-group">
+                    <label class="form-label">Current Medications</label>
+                    <textarea class="form-control form-textarea" placeholder="List current medications (one per line)..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">New Medication</label>
+                    <input type="text" class="form-control" placeholder="Enter new medication to check...">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('drugInteractionsPopup')">Cancel</button>
+                    <button class="btn-submit" onclick="checkInteractions()">Check Interactions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="guidelinesPopup" class="popup-overlay">
+        <div class="popup-content" style="width: 700px;">
+            <div class="popup-header">
+                <h3>Treatment Guidelines</h3>
+                <button class="popup-close" onclick="closePopup('guidelinesPopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <div class="form-group">
+                    <label class="form-label">Search Guidelines</label>
+                    <input type="text" class="form-control" placeholder="Search for conditions or treatments...">
+                </div>
+                <div style="margin-top: 20px;">
+                    <h4>Common Guidelines</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 10px; border-bottom: 1px solid #e1e5eb;">
+                            <strong>Hypertension Management</strong>
+                            <p style="margin: 5px 0; color: #718096;">JNC 8 Guidelines for blood pressure control</p>
+                        </li>
+                        <li style="padding: 10px; border-bottom: 1px solid #e1e5eb;">
+                            <strong>Diabetes Type 2</strong>
+                            <p style="margin: 5px 0; color: #718096;">ADA Standards of Medical Care</p>
+                        </li>
+                        <li style="padding: 10px;">
+                            <strong>Asthma</strong>
+                            <p style="margin: 5px 0; color: #718096;">GINA Guidelines for asthma management</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('guidelinesPopup')">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+    // Global variables
+    let currentPatientId = null;
+    let currentAppointmentId = null;
+
     // Popup Management Functions
     function openPopup(popupId) {
         document.getElementById(popupId).style.display = 'flex';
@@ -905,37 +949,38 @@ $db->table('users')->where('id', 1)->update([
 
     // Popup Opening Functions
     function openConsultationPopup(appointmentId) {
-        if (appointmentId) {
-            console.log('Loading appointment:', appointmentId);
-        }
+        currentAppointmentId = appointmentId;
+        console.log('Opening consultation for appointment:', appointmentId);
         openPopup('consultationPopup');
     }
 
     function openPatientDetailsPopup(patientId) {
-        if (patientId) {
-            console.log('Loading patient details:', patientId);
-        }
+        currentPatientId = patientId;
+        console.log('Opening patient details for:', patientId);
         openPopup('patientDetailsPopup');
     }
 
     function openClinicalNotePopup(patientId) {
-        if (patientId) {
-            console.log('Adding clinical note for patient:', patientId);
-        }
+        currentPatientId = patientId;
+        console.log('Adding clinical note for patient:', patientId);
         openPopup('clinicalNotePopup');
     }
 
     function openLabTestPopup(patientId) {
-        if (patientId) {
-            console.log('Ordering lab test for patient:', patientId);
-        }
+        currentPatientId = patientId;
+        console.log('Ordering lab test for patient:', patientId);
         openPopup('labTestPopup');
     }
 
     function openScheduleAppointmentPopup(patientId) {
-        if (patientId) {
-            console.log('Scheduling appointment for patient:', patientId);
-        }
+        currentPatientId = patientId;
+        console.log('Scheduling appointment for patient:', patientId);
+        
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('appointmentDate').valueAsDate = tomorrow;
+        
         openPopup('scheduleAppointmentPopup');
     }
 
@@ -944,22 +989,80 @@ $db->table('users')->where('id', 1)->update([
     }
 
     function openDrugInteractionsPopup() {
-        alert('Opening Drug Interaction Checker...');
+        openPopup('drugInteractionsPopup');
     }
 
     function openGuidelinesPopup() {
-        alert('Opening Treatment Guidelines...');
+        openPopup('guidelinesPopup');
     }
 
-    // AI Functionality
-    function analyzeSymptoms() {
-        document.getElementById('symptomResults').style.display = 'block';
-    }
-
+    // Action Functions
     function startConsultation() {
-        alert('Consultation started successfully!');
+        alert('Consultation started successfully for appointment ' + currentAppointmentId);
         closePopup('consultationPopup');
     }
+
+    function saveClinicalNote() {
+        alert('Clinical note saved for patient ' + currentPatientId);
+        closePopup('clinicalNotePopup');
+    }
+
+    function orderLabTest() {
+        const testType = document.getElementById('testType').value;
+        const priority = document.getElementById('testPriority').value;
+        
+        if (!testType) {
+            alert('Please select a test type');
+            return;
+        }
+        
+        alert(`Lab test ordered for patient ${currentPatientId}\nTest: ${testType}\nPriority: ${priority}`);
+        closePopup('labTestPopup');
+    }
+
+    function scheduleAppointment() {
+        const date = document.getElementById('appointmentDate').value;
+        const time = document.getElementById('appointmentTime').value;
+        const reason = document.getElementById('appointmentReason').value;
+        
+        if (!date || !time || !reason) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        alert(`Appointment scheduled for patient ${currentPatientId}\nDate: ${date} ${time}\nReason: ${reason}`);
+        closePopup('scheduleAppointmentPopup');
+    }
+
+    function analyzeSymptoms() {
+        const symptoms = document.getElementById('patientSymptoms').value;
+        const duration = document.getElementById('symptomDuration').value;
+        
+        if (!symptoms) {
+            alert('Please describe the symptoms');
+            return;
+        }
+        
+        document.getElementById('symptomResults').style.display = 'block';
+        
+        // Simulate AI analysis
+        setTimeout(() => {
+            alert('AI analysis completed! Check the results below.');
+        }, 1000);
+    }
+
+    function checkInteractions() {
+        alert('Checking drug interactions...');
+        // In a real application, this would call an API to check interactions
+        setTimeout(() => {
+            alert('No significant drug interactions found.');
+        }, 1500);
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('My Patients page loaded successfully');
+    });
     </script>
 </body>
 </html>

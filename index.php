@@ -446,7 +446,7 @@ require_once 'config/database.php';
         <div class="container">
             <a class="logo" href="#">
             <!-- Replace the emoji with your actual logo image -->
-            <img src="/assets/images.logo.jpg" alt="PHCHMS Logo" class="logo-icon">
+            <img src="./assets/images/logo.jpg" alt="PHCHMS Logo" class="logo-icon">
             <span class="logo-text">PHCHMS</span>
         </a>
 
@@ -585,7 +585,15 @@ require_once 'config/database.php';
     <!-- AI Features Section -->
     <section class="ai-features" id="ai">
         <div class="container">
-            <h2 class="section-title text-white" data-aos="fade-up">AI-Powered Intelligence</h2>
+           <h2 class="section-title text-white" data-aos="fade-up"
+    style="color: white !important;
+           -webkit-text-fill-color: white !important;
+           mix-blend-mode: normal !important;
+           opacity: 1 !important;
+           background-clip: !important;">
+            AI-Powered Intelligence
+            </h2>
+
             <div class="row g-4">
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
                     <div class="ai-card">

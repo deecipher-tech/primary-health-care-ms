@@ -18,6 +18,12 @@ if ($_POST['action'] ?? '' === 'generate_report') {
     $date_range = $_POST['date_range'];
     $format = $_POST['format'];
     
+    // Handle custom date range
+    if ($date_range === 'custom') {
+        $start_date = $_POST['start_date'];
+        $end_date = $_POST['end_date'];
+    }
+    
     // Simulate report generation
     $success = "Report generated successfully!";
 }
@@ -34,606 +40,594 @@ require_once '../../includes/sidebar.php';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* CSS Reset and Base Styles */
         * {
-            margin: 0 !important;
-            padding: 0 !important;
-            box-sizing: border-box !important;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f5f7fa !important;
-            color: #333 !important;
-            line-height: 1.6 !important;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
         }
 
-        /* Main Content Area */
         .main-content {
             margin-left: 120px !important;
-            padding: 20px !important;
+            padding: 30px !important;
             min-height: 100vh !important;
-            transition: all 0.3s ease !important;
+            margin-left: 120px;
+            padding: 20px;
         }
 
-        /* Content Header */
         .content-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            margin-bottom: 30px !important;
-            padding: 20px 0 !important;
-            border-bottom: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e1e5eb;
         }
 
         .content-header h2 {
-            font-size: 28px !important;
-            font-weight: 700 !important;
-            color: #1a365d !important;
-            margin-bottom: 5px !important;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 5px;
         }
 
         .breadcrumb {
-            color: #718096 !important;
-            font-size: 14px !important;
+            color: #718096;
+            font-size: 14px;
         }
 
         .breadcrumb span {
-            color: #4299e1 !important;
+            color: #4299e1;
         }
 
-        /* Content Cards */
         .content-card {
-            background: white !important;
-            border-radius: 12px !important;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
-            overflow: hidden !important;
-            margin-bottom: 20px !important;
-            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .content-card:hover {
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
         }
 
         .card-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 20px !important;
-            border-bottom: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e1e5eb;
         }
 
         .card-header h3 {
-            font-size: 20px !important;
-            font-weight: 600 !important;
-            color: #2d3748 !important;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
         }
 
         .ai-badge {
-            background: #e6fffa !important;
-            color: #234e52 !important;
-            padding: 4px 12px !important;
-            border-radius: 20px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
+            background: #e6fffa;
+            color: #234e52;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .view-all {
-            color: #4299e1 !important;
-            text-decoration: none !important;
-            font-weight: 600 !important;
-            font-size: 14px !important;
-            transition: color 0.3s ease !important;
+            color: #4299e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s ease;
         }
 
         .view-all:hover {
-            color: #3182ce !important;
-            text-decoration: underline !important;
+            color: #3182ce;
+            text-decoration: underline;
         }
 
-        /* Report Form */
         .report-form {
-            padding: 20px !important;
+            padding: 20px;
         }
 
         .form-row {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 20px !important;
-            margin-bottom: 20px !important;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
         }
 
         @media (max-width: 768px) {
             .form-row {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: 1fr;
             }
         }
 
         .form-group {
-            margin-bottom: 15px !important;
+            margin-bottom: 15px;
         }
 
         .form-label {
-            display: block !important;
-            margin-bottom: 8px !important;
-            color: #2d3748 !important;
-            font-weight: 600 !important;
-            font-size: 14px !important;
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 14px;
         }
 
         .form-control {
-            width: 100% !important;
-            padding: 12px !important;
-            border: 1px solid #e1e5eb !important;
-            border-radius: 8px !important;
-            font-size: 14px !important;
-            transition: all 0.3s ease !important;
-            background: white !important;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
         }
 
         .form-control:focus {
-            outline: none !important;
-            border-color: #4299e1 !important;
-            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1) !important;
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
         }
 
         select.form-control {
-            cursor: pointer !important;
+            cursor: pointer;
         }
 
         textarea.form-control {
-            resize: vertical !important;
-            min-height: 80px !important;
+            resize: vertical;
+            min-height: 80px;
         }
 
-        /* Alerts */
         .alert {
-            padding: 15px !important;
-            border-radius: 8px !important;
-            margin-bottom: 20px !important;
-            border: 1px solid transparent !important;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
         }
 
         .alert-success {
-            background: #f0fff4 !important;
-            color: #22543d !important;
-            border-color: #9ae6b4 !important;
+            background: #f0fff4;
+            color: #22543d;
+            border-color: #9ae6b4;
         }
 
-        /* Buttons */
         .submit-btn, .btn-secondary, .btn-primary {
-            padding: 12px 20px !important;
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: all 0.3s ease !important;
-            border: none !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 8px !important;
-            font-size: 14px !important;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
         }
 
         .submit-btn {
-            background: #4299e1 !important;
-            color: white !important;
+            background: #4299e1;
+            color: white;
         }
 
         .submit-btn:hover {
-            background: #3182ce !important;
-            transform: translateY(-2px) !important;
+            background: #3182ce;
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
-            background: #718096 !important;
-            color: white !important;
+            background: #718096;
+            color: white;
         }
 
         .btn-secondary:hover {
-            background: #4a5568 !important;
-            transform: translateY(-2px) !important;
+            background: #4a5568;
+            transform: translateY(-2px);
         }
 
         .btn-primary {
-            background: #4299e1 !important;
-            color: white !important;
+            background: #4299e1;
+            color: white;
         }
 
         .btn-primary:hover {
-            background: #3182ce !important;
-            transform: translateY(-2px) !important;
+            background: #3182ce;
+            transform: translateY(-2px);
         }
 
         .form-actions {
-            display: flex !important;
-            gap: 10px !important;
-            margin-top: 20px !important;
-            flex-wrap: wrap !important;
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
-        /* Templates Grid */
         .templates-grid {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
-            gap: 20px !important;
-            padding: 20px !important;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
         }
 
         .template-card {
-            display: flex !important;
-            flex-direction: column !important;
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 20px !important;
-            transition: all 0.3s ease !important;
-            border: 1px solid transparent !important;
-            height: 100% !important;
+            display: flex;
+            flex-direction: column;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            height: 100%;
         }
 
         .template-card:hover {
-            background: #edf2f7 !important;
-            border-color: #4299e1 !important;
-            transform: translateY(-3px) !important;
+            background: #edf2f7;
+            border-color: #4299e1;
+            transform: translateY(-3px);
         }
 
         .template-icon {
-            font-size: 32px !important;
-            margin-bottom: 15px !important;
-            text-align: center !important;
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-align: center;
         }
 
         .template-content {
-            flex: 1 !important;
-            margin-bottom: 15px !important;
+            flex: 1;
+            margin-bottom: 15px;
         }
 
         .template-content h4 {
-            color: #2d3748 !important;
-            margin-bottom: 8px !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 16px;
         }
 
         .template-content p {
-            color: #718096 !important;
-            font-size: 13px !important;
-            line-height: 1.4 !important;
-            margin-bottom: 10px !important;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 10px;
         }
 
         .template-meta {
-            display: flex !important;
-            gap: 10px !important;
-            margin-top: 10px !important;
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
         }
 
         .meta-item {
-            color: #718096 !important;
-            font-size: 11px !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 4px !important;
+            color: #718096;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .btn-template {
-            background: #4299e1 !important;
-            color: white !important;
-            border: none !important;
-            padding: 8px 16px !important;
-            border-radius: 6px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: background 0.3s ease !important;
-            width: 100% !important;
-            margin-top: auto !important;
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: auto;
         }
 
         .btn-template:hover {
-            background: #3182ce !important;
+            background: #3182ce;
         }
 
-        /* Reports List */
         .reports-list {
-            padding: 20px !important;
+            padding: 20px;
         }
 
         .report-item {
-            display: flex !important;
-            align-items: center !important;
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 15px !important;
-            margin-bottom: 10px !important;
-            transition: all 0.3s ease !important;
-            border-left: 4px solid #4299e1 !important;
+            display: flex;
+            align-items: center;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #4299e1;
         }
 
         .report-item:hover {
-            background: #edf2f7 !important;
-            transform: translateX(5px) !important;
+            background: #edf2f7;
+            transform: translateX(5px);
         }
 
         .report-info {
-            display: flex !important;
-            align-items: center !important;
-            flex: 1 !important;
+            display: flex;
+            align-items: center;
+            flex: 1;
         }
 
         .report-icon {
-            font-size: 24px !important;
-            margin-right: 15px !important;
+            font-size: 24px;
+            margin-right: 15px;
         }
 
         .report-details h4 {
-            color: #2d3748 !important;
-            margin-bottom: 5px !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 16px;
         }
 
         .report-details p {
-            color: #718096 !important;
-            font-size: 13px !important;
-            margin-bottom: 3px !important;
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 3px;
         }
 
         .report-size {
-            color: #a0aec0 !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
+            color: #a0aec0;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .report-actions {
-            display: flex !important;
-            gap: 8px !important;
+            display: flex;
+            gap: 8px;
         }
 
-        /* Buttons */
         .btn-action {
-            padding: 6px 12px !important;
-            border-radius: 6px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            cursor: pointer !important;
-            transition: all 0.3s ease !important;
-            border: none !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
         }
 
         .btn-outline {
-            background: transparent !important;
-            color: #718096 !important;
-            border: 1px solid #e1e5eb !important;
+            background: transparent;
+            color: #718096;
+            border: 1px solid #e1e5eb;
         }
 
         .btn-outline:hover {
-            background: #f7fafc !important;
-            color: #4299e1 !important;
-            border-color: #4299e1 !important;
+            background: #f7fafc;
+            color: #4299e1;
+            border-color: #4299e1;
         }
 
         .btn-danger {
-            background: #e53e3e !important;
-            color: white !important;
+            background: #e53e3e;
+            color: white;
         }
 
         .btn-danger:hover {
-            background: #c53030 !important;
+            background: #c53030;
         }
 
-        /* Scheduled Reports */
         .scheduled-reports {
-            padding: 20px !important;
+            padding: 20px;
         }
 
         .schedule-item {
-            display: flex !important;
-            align-items: center !important;
-            background: #f7fafc !important;
-            border-radius: 8px !important;
-            padding: 15px !important;
-            margin-bottom: 10px !important;
-            transition: all 0.3s ease !important;
-            border-left: 4px solid #48bb78 !important;
+            display: flex;
+            align-items: center;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #48bb78;
         }
 
         .schedule-item:hover {
-            background: #edf2f7 !important;
-            transform: translateX(5px) !important;
+            background: #edf2f7;
+            transform: translateX(5px);
         }
 
         .schedule-info {
-            flex: 1 !important;
+            flex: 1;
         }
 
         .schedule-info h4 {
-            color: #2d3748 !important;
-            margin-bottom: 5px !important;
-            font-size: 16px !important;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 16px;
         }
 
         .schedule-info p {
-            color: #718096 !important;
-            font-size: 13px !important;
-            margin-bottom: 8px !important;
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 8px;
         }
 
         .schedule-details {
-            display: flex !important;
-            gap: 15px !important;
+            display: flex;
+            gap: 15px;
         }
 
         .schedule-frequency, .schedule-recipients {
-            color: #718096 !important;
-            font-size: 12px !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 4px !important;
+            color: #718096;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .schedule-actions {
-            display: flex !important;
-            align-items: center !important;
-            gap: 8px !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        /* Status Badges */
         .status-badge {
-            padding: 4px 12px !important;
-            border-radius: 20px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            text-transform: capitalize !important;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
         }
 
         .status-active {
-            background: #e6fffa !important;
-            color: #234e52 !important;
-            border: 1px solid #81e6d9 !important;
+            background: #e6fffa;
+            color: #234e52;
+            border: 1px solid #81e6d9;
         }
 
-        /* Popup Overlay */
         .popup-overlay {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: rgba(0, 0, 0, 0.7) !important;
-            display: none !important;
-            justify-content: center !important;
-            align-items: center !important;
-            z-index: 1000 !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
         }
 
         .popup-content {
-            background: white !important;
-            border-radius: 12px !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-            max-width: 90% !important;
-            max-height: 90% !important;
-            overflow-y: auto !important;
-            position: relative !important;
-            animation: popupFadeIn 0.3s ease !important;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            animation: popupFadeIn 0.3s ease;
         }
 
         @keyframes popupFadeIn {
-            from { opacity: 0 !important; transform: scale(0.9) !important; }
-            to { opacity: 1 !important; transform: scale(1) !important; }
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .popup-header {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 20px !important;
-            border-bottom: 1px solid #e1e5eb !important;
-            background: #f8fafc !important;
-            border-radius: 12px 12px 0 0 !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e1e5eb;
+            background: #f8fafc;
+            border-radius: 12px 12px 0 0;
         }
 
         .popup-header h3 {
-            color: #1a365d !important;
-            font-size: 20px !important;
-            font-weight: 600 !important;
+            color: #1a365d;
+            font-size: 20px;
+            font-weight: 600;
         }
 
         .popup-close {
-            background: none !important;
-            border: none !important;
-            font-size: 24px !important;
-            color: #718096 !important;
-            cursor: pointer !important;
-            padding: 5px !important;
-            transition: color 0.3s ease !important;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #718096;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
         }
 
         .popup-close:hover {
-            color: #e53e3e !important;
+            color: #e53e3e;
         }
 
         .popup-body {
-            padding: 20px !important;
+            padding: 20px;
         }
 
-        /* Form Styles */
         .form-actions {
-            display: flex !important;
-            justify-content: flex-end !important;
-            gap: 10px !important;
-            margin-top: 20px !important;
-            padding-top: 15px !important;
-            border-top: 1px solid #e1e5eb !important;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e1e5eb;
         }
 
         .btn-cancel {
-            background: #718096 !important;
-            color: white !important;
-            border: none !important;
-            padding: 10px 20px !important;
-            border-radius: 6px !important;
-            cursor: pointer !important;
-            transition: background 0.3s ease !important;
+            background: #718096;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
         }
 
         .btn-cancel:hover {
-            background: #4a5568 !important;
+            background: #4a5568;
         }
 
         .btn-submit {
-            background: #4299e1 !important;
-            color: white !important;
-            border: none !important;
-            padding: 10px 20px !important;
-            border-radius: 6px !important;
-            cursor: pointer !important;
-            transition: background 0.3s ease !important;
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
         }
 
         .btn-submit:hover {
-            background: #3182ce !important;
+            background: #3182ce;
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
             .main-content {
-                margin-left: 0 !important;
+                margin-left: 0;
             }
             
             .content-header {
-                flex-direction: column !important;
-                align-items: flex-start !important;
-                gap: 10px !important;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
             }
             
             .templates-grid {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: 1fr;
             }
             
             .report-item, .schedule-item {
-                flex-direction: column !important;
-                align-items: flex-start !important;
+                flex-direction: column;
+                align-items: flex-start;
             }
             
             .report-info, .schedule-info {
-                margin-bottom: 10px !important;
-                width: 100% !important;
+                margin-bottom: 10px;
+                width: 100%;
             }
             
             .report-actions, .schedule-actions {
-                width: 100% !important;
-                justify-content: flex-end !important;
+                width: 100%;
+                justify-content: flex-end;
             }
             
             .schedule-details {
-                flex-direction: column !important;
-                gap: 5px !important;
+                flex-direction: column;
+                gap: 5px;
             }
         }
     </style>
 </head>
 <body>
     
+
     <div class="main-content">
         <div class="content-header">
             <div>
@@ -653,7 +647,7 @@ require_once '../../includes/sidebar.php';
                 <div class="alert alert-success"><?php echo $success; ?></div>
             <?php endif; ?>
             
-            <form method="POST" class="report-form">
+            <form method="POST" class="report-form" id="reportForm">
                 <input type="hidden" name="action" value="generate_report">
                 
                 <div class="form-row">
@@ -911,6 +905,8 @@ require_once '../../includes/sidebar.php';
                         <p style="color: #4a5568; font-size: 14px;">Report Type: <strong id="previewReportType">Patient Activity Report</strong></p>
                         <p style="color: #4a5568; font-size: 14px;">Date Range: <strong id="previewDateRange">This Week</strong></p>
                         <p style="color: #4a5568; font-size: 14px;">Format: <strong id="previewFormat">PDF Document</strong></p>
+                        <p style="color: #4a5568; font-size: 14px;">Charts Included: <strong id="previewCharts">Yes</strong></p>
+                        <p style="color: #4a5568; font-size: 14px;">Notes: <strong id="previewNotes">None</strong></p>
                     </div>
                 </div>
                 <div class="form-actions">
@@ -930,7 +926,7 @@ require_once '../../includes/sidebar.php';
             <div class="popup-body">
                 <div class="form-group">
                     <label class="form-label">Download Format</label>
-                    <select class="form-control">
+                    <select class="form-control" id="downloadFormat">
                         <option value="pdf">PDF Document</option>
                         <option value="excel">Excel Spreadsheet</option>
                         <option value="csv">CSV File</option>
@@ -939,6 +935,45 @@ require_once '../../includes/sidebar.php';
                 <div class="form-actions">
                     <button class="btn-cancel" onclick="closePopup('downloadPopup')">Cancel</button>
                     <button class="btn-submit" onclick="downloadReport()">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sharePopup" class="popup-overlay">
+        <div class="popup-content" style="width: 500px;">
+            <div class="popup-header">
+                <h3>Share Report</h3>
+                <button class="popup-close" onclick="closePopup('sharePopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <div class="form-group">
+                    <label class="form-label">Recipient Email Addresses</label>
+                    <input type="text" class="form-control" id="shareEmails" placeholder="Enter email addresses separated by commas">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message (Optional)</label>
+                    <textarea class="form-control" id="shareMessage" rows="3" placeholder="Add a message to accompany the report"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('sharePopup')">Cancel</button>
+                    <button class="btn-submit" onclick="shareReport()">Send Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deletePopup" class="popup-overlay">
+        <div class="popup-content" style="width: 450px;">
+            <div class="popup-header">
+                <h3>Delete Report</h3>
+                <button class="popup-close" onclick="closePopup('deletePopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p style="margin-bottom: 20px; color: #4a5568;">Are you sure you want to delete this report? This action cannot be undone.</p>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('deletePopup')">Cancel</button>
+                    <button class="btn-submit" style="background: #e53e3e;" onclick="deleteReport()">Delete Report</button>
                 </div>
             </div>
         </div>
@@ -953,23 +988,36 @@ require_once '../../includes/sidebar.php';
             <div class="popup-body">
                 <div class="form-group">
                     <label class="form-label">Report Type</label>
-                    <select class="form-control">
+                    <select class="form-control" id="scheduleReportType">
                         <option value="patient_activity">Patient Activity Report</option>
                         <option value="financial">Financial Summary</option>
                         <option value="inventory">Inventory Status</option>
+                        <option value="staff_performance">Staff Performance</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Frequency</label>
-                    <select class="form-control">
+                    <select class="form-control" id="scheduleFrequency">
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
                         <option value="monthly">Monthly</option>
                     </select>
                 </div>
                 <div class="form-group">
+                    <label class="form-label">Time</label>
+                    <input type="time" class="form-control" id="scheduleTime" value="08:00">
+                </div>
+                <div class="form-group">
                     <label class="form-label">Recipients</label>
-                    <input type="text" class="form-control" placeholder="Enter email addresses separated by commas">
+                    <input type="text" class="form-control" id="scheduleRecipients" placeholder="Enter email addresses separated by commas">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Format</label>
+                    <select class="form-control" id="scheduleFormat">
+                        <option value="pdf">PDF Document</option>
+                        <option value="excel">Excel Spreadsheet</option>
+                        <option value="csv">CSV File</option>
+                    </select>
                 </div>
                 <div class="form-actions">
                     <button class="btn-cancel" onclick="closePopup('schedulePopup')">Cancel</button>
@@ -979,10 +1027,75 @@ require_once '../../includes/sidebar.php';
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="editSchedulePopup" class="popup-overlay">
+        <div class="popup-content" style="width: 600px;">
+            <div class="popup-header">
+                <h3>Edit Scheduled Report</h3>
+                <button class="popup-close" onclick="closePopup('editSchedulePopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <div class="form-group">
+                    <label class="form-label">Report Type</label>
+                    <select class="form-control" id="editScheduleReportType">
+                        <option value="patient_activity">Patient Activity Report</option>
+                        <option value="financial">Financial Summary</option>
+                        <option value="inventory">Inventory Status</option>
+                        <option value="staff_performance">Staff Performance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Frequency</label>
+                    <select class="form-control" id="editScheduleFrequency">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Time</label>
+                    <input type="time" class="form-control" id="editScheduleTime" value="08:00">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Recipients</label>
+                    <input type="text" class="form-control" id="editScheduleRecipients" placeholder="Enter email addresses separated by commas">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Format</label>
+                    <select class="form-control" id="editScheduleFormat">
+                        <option value="pdf">PDF Document</option>
+                        <option value="excel">Excel Spreadsheet</option>
+                        <option value="csv">CSV File</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('editSchedulePopup')">Cancel</button>
+                    <button class="btn-submit" onclick="updateSchedule()">Update Schedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteSchedulePopup" class="popup-overlay">
+        <div class="popup-content" style="width: 450px;">
+            <div class="popup-header">
+                <h3>Delete Scheduled Report</h3>
+                <button class="popup-close" onclick="closePopup('deleteSchedulePopup')">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p style="margin-bottom: 20px; color: #4a5568;">Are you sure you want to delete this scheduled report? This action cannot be undone.</p>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closePopup('deleteSchedulePopup')">Cancel</button>
+                    <button class="btn-submit" style="background: #e53e3e;" onclick="deleteSchedule()">Delete Schedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
+    // Global variables to track current item IDs
+    let currentReportId = null;
+    let currentScheduleId = null;
+
     // Popup Management Functions
     function openPopup(popupId) {
         document.getElementById(popupId).style.display = 'flex';
@@ -1005,26 +1118,31 @@ require_once '../../includes/sidebar.php';
         const reportType = document.getElementById('report_type').value;
         const dateRange = document.getElementById('date_range').value;
         const format = document.getElementById('format').value;
+        const includeCharts = document.getElementById('include_charts').value;
+        const reportNotes = document.getElementById('report_notes').value;
         
         document.getElementById('previewReportType').textContent = document.getElementById('report_type').options[document.getElementById('report_type').selectedIndex].text;
         document.getElementById('previewDateRange').textContent = document.getElementById('date_range').options[document.getElementById('date_range').selectedIndex].text;
         document.getElementById('previewFormat').textContent = document.getElementById('format').options[document.getElementById('format').selectedIndex].text;
+        document.getElementById('previewCharts').textContent = includeCharts === 'yes' ? 'Yes' : 'No';
+        document.getElementById('previewNotes').textContent = reportNotes || 'None';
         
         openPopup('previewPopup');
     }
 
     function openDownloadPopup(reportId) {
+        currentReportId = reportId;
         openPopup('downloadPopup');
     }
 
     function openSharePopup(reportId) {
-        alert('Sharing report ' + reportId);
+        currentReportId = reportId;
+        openPopup('sharePopup');
     }
 
     function openDeletePopup(reportId) {
-        if (confirm('Are you sure you want to delete this report?')) {
-            alert('Deleting report ' + reportId);
-        }
+        currentReportId = reportId;
+        openPopup('deletePopup');
     }
 
     function openSchedulePopup() {
@@ -1032,59 +1150,183 @@ require_once '../../includes/sidebar.php';
     }
 
     function openEditSchedulePopup(scheduleId) {
-        alert('Editing schedule ' + scheduleId);
+        currentScheduleId = scheduleId;
+        
+        // In a real application, you would fetch the schedule details here
+        // For now, we'll set some default values
+        document.getElementById('editScheduleReportType').value = 'patient_activity';
+        document.getElementById('editScheduleFrequency').value = 'daily';
+        document.getElementById('editScheduleTime').value = '08:00';
+        document.getElementById('editScheduleRecipients').value = 'admin@example.com,manager@example.com';
+        document.getElementById('editScheduleFormat').value = 'pdf';
+        
+        openPopup('editSchedulePopup');
     }
 
     function openDeleteSchedulePopup(scheduleId) {
-        if (confirm('Are you sure you want to delete this scheduled report?')) {
-            alert('Deleting schedule ' + scheduleId);
-        }
+        currentScheduleId = scheduleId;
+        openPopup('deleteSchedulePopup');
     }
 
     // Show/hide custom date range
     document.getElementById('date_range').addEventListener('change', function() {
         const customRange = document.getElementById('customDateRange');
         customRange.style.display = this.value === 'custom' ? 'block' : 'none';
+        
+        // Set default dates for custom range
+        if (this.value === 'custom') {
+            const today = new Date();
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(today.getDate() - 7);
+            
+            document.getElementById('start_date').valueAsDate = oneWeekAgo;
+            document.getElementById('end_date').valueAsDate = today;
+        }
     });
 
     function useTemplate(templateType) {
         // Set form values based on template
-        const form = document.querySelector('.report-form');
+        const form = document.getElementById('reportForm');
         switch(templateType) {
             case 'daily_patient':
                 form.report_type.value = 'patient_activity';
                 form.date_range.value = 'today';
+                form.format.value = 'pdf';
+                form.include_charts.value = 'yes';
                 break;
             case 'pharmacy_alert':
                 form.report_type.value = 'inventory';
                 form.date_range.value = 'this_week';
+                form.format.value = 'excel';
+                form.include_charts.value = 'no';
                 break;
             case 'lab_performance':
                 form.report_type.value = 'lab_results';
                 form.date_range.value = 'this_month';
+                form.format.value = 'pdf';
+                form.include_charts.value = 'yes';
                 break;
             case 'financial_dashboard':
                 form.report_type.value = 'financial';
                 form.date_range.value = 'this_quarter';
+                form.format.value = 'excel';
+                form.include_charts.value = 'yes';
                 break;
         }
+        
+        // Trigger change event to update custom date range visibility
+        document.getElementById('date_range').dispatchEvent(new Event('change'));
+        
         alert('Template applied! Adjust settings as needed and generate report.');
     }
 
     function generateReport() {
-        alert('Report generation started...');
+        // In a real application, this would submit the form
+        document.getElementById('reportForm').submit();
         closePopup('previewPopup');
     }
 
     function downloadReport() {
-        alert('Downloading report...');
+        const format = document.getElementById('downloadFormat').value;
+        alert(`Downloading report ${currentReportId} in ${format} format...`);
         closePopup('downloadPopup');
     }
 
-    function saveSchedule() {
-        alert('Report schedule saved!');
-        closePopup('schedulePopup');
+    function shareReport() {
+        const emails = document.getElementById('shareEmails').value;
+        const message = document.getElementById('shareMessage').value;
+        
+        if (!emails) {
+            alert('Please enter at least one email address.');
+            return;
+        }
+        
+        alert(`Sharing report ${currentReportId} with: ${emails}\nMessage: ${message}`);
+        closePopup('sharePopup');
     }
+
+    function deleteReport() {
+        alert(`Deleting report ${currentReportId}...`);
+        // In a real application, you would make an AJAX request to delete the report
+        closePopup('deletePopup');
+        
+        // Reload the page or remove the report from the list
+        setTimeout(() => {
+            alert('Report deleted successfully!');
+            location.reload();
+        }, 1000);
+    }
+
+    function saveSchedule() {
+        const reportType = document.getElementById('scheduleReportType').value;
+        const frequency = document.getElementById('scheduleFrequency').value;
+        const time = document.getElementById('scheduleTime').value;
+        const recipients = document.getElementById('scheduleRecipients').value;
+        const format = document.getElementById('scheduleFormat').value;
+        
+        if (!recipients) {
+            alert('Please enter at least one recipient email address.');
+            return;
+        }
+        
+        alert(`New schedule created!\nReport: ${reportType}\nFrequency: ${frequency}\nTime: ${time}\nRecipients: ${recipients}\nFormat: ${format}`);
+        closePopup('schedulePopup');
+        
+        // Reload the page or add the new schedule to the list
+        setTimeout(() => {
+            alert('Schedule saved successfully!');
+            location.reload();
+        }, 1000);
+    }
+
+    function updateSchedule() {
+        const reportType = document.getElementById('editScheduleReportType').value;
+        const frequency = document.getElementById('editScheduleFrequency').value;
+        const time = document.getElementById('editScheduleTime').value;
+        const recipients = document.getElementById('editScheduleRecipients').value;
+        const format = document.getElementById('editScheduleFormat').value;
+        
+        if (!recipients) {
+            alert('Please enter at least one recipient email address.');
+            return;
+        }
+        
+        alert(`Schedule ${currentScheduleId} updated!\nReport: ${reportType}\nFrequency: ${frequency}\nTime: ${time}\nRecipients: ${recipients}\nFormat: ${format}`);
+        closePopup('editSchedulePopup');
+        
+        // Reload the page or update the schedule in the list
+        setTimeout(() => {
+            alert('Schedule updated successfully!');
+            location.reload();
+        }, 1000);
+    }
+
+    function deleteSchedule() {
+        alert(`Deleting schedule ${currentScheduleId}...`);
+        closePopup('deleteSchedulePopup');
+        
+        // Reload the page or remove the schedule from the list
+        setTimeout(() => {
+            alert('Schedule deleted successfully!');
+            location.reload();
+        }, 1000);
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set default dates for custom range if needed
+        const dateRange = document.getElementById('date_range');
+        if (dateRange.value === 'custom') {
+            document.getElementById('customDateRange').style.display = 'block';
+            
+            const today = new Date();
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(today.getDate() - 7);
+            
+            document.getElementById('start_date').valueAsDate = oneWeekAgo;
+            document.getElementById('end_date').valueAsDate = today;
+        }
+    });
     </script>
 </body>
 </html>

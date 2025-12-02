@@ -508,30 +508,6 @@ if (isset($_SESSION['user_id'])) {
                             Login to System
                         </button>
                     </form>
-                    
-                    <!-- <div class="demo-credentials">
-                        <h6 class="demo-title">Demo Credentials:</h6>
-                        <div class="credential-item">
-                            <span><strong>Admin:</strong> admin / password</span>
-                            <span class="role-badge">Administrator</span>
-                        </div>
-                        <div class="credential-item">
-                            <span><strong>Records:</strong> records1 / password</span>
-                            <span class="role-badge">Records Officer</span>
-                        </div>
-                        <div class="credential-item">
-                            <span><strong>Doctor:</strong> dr_smith / password</span>
-                            <span class="role-badge">Medical Doctor</span>
-                        </div>
-                        <div class="credential-item">
-                            <span><strong>Pharmacy:</strong> pharmacy1 / password</span>
-                            <span class="role-badge">Pharmacy Staff</span>
-                        </div>
-                        <div class="credential-item">
-                            <span><strong>Laboratory:</strong> lab1 / password</span>
-                            <span class="role-badge">Lab Technician</span>
-                        </div>
-                    </div> -->
                 </div>
             </div>
         </div>

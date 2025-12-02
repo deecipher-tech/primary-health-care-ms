@@ -2,8 +2,8 @@
 class Database {
     private $host = "localhost";
     private $db_name = "phchms";
-    private $username = "bilmid";
-    private $password = "bilmid12345";
+    private $username = "root";
+    private $password = "";
     public $conn;
 
     public function getConnection() {
